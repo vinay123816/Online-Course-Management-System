@@ -127,7 +127,17 @@ const CourseList = ({ courses, enrollCourse, enrolledCourses }) => {
                                         {isEnrolled(course.id) ? (
                                             <Link to="/submit-assignment" className="btn btn-accent btn-sm">📤 Submit</Link>
                                         ) : (
-                                            <button className="btn btn-primary btn-sm" onClick={() => enrollCourse(course)}>
+                                            <button
+                                                className="btn btn-primary btn-sm"
+                                                onClick={async () => {
+                                                    try {
+                                                        await enrollCourse(course);
+                                                    } catch (err) {
+                                                        console.error('Enrollment failed:', err);
+                                                        alert('Unable to enroll at this time.');
+                                                    }
+                                                }}
+                                            >
                                                 ➕ Enroll
                                             </button>
                                         )}

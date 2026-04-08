@@ -33,7 +33,7 @@ const AssignmentSubmit = ({ enrolledCourses, addSubmission }) => {
         if (file) setForm((prev) => ({ ...prev, file: file.name }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const errs = validate();
         if (Object.keys(errs).length > 0) { setErrors(errs); return; }
@@ -53,12 +53,16 @@ const AssignmentSubmit = ({ enrolledCourses, addSubmission }) => {
             submittedAt,
         };
 
-        setTimeout(() => {
-            addSubmission(submission);
-            setRecentSubmissions((prev) => [submission, ...prev]);
+        try {
+            const saved = await addSubmission(submission);
+            setRecentSubmissions((prev) => [saved || submission, ...prev]);
             setSuccess(true);
+        } catch (err) {
+            console.error('Submission failed:', err);
+            setErrors((prev) => ({ ...prev, form: 'Unable to submit assignment. Please retry.' }));
+        } finally {
             setLoading(false);
-        }, 900);
+        }
     };
 
     const handleAnother = () => {

@@ -2,14 +2,26 @@ import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import './Navbar.css';
 
-const Navbar = () => {
+const Navbar = ({ user, onLogout }) => {
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const links = [
+    const commonLinks = [
         { to: '/', label: 'Home', icon: '🏠' },
-        { to: '/admin', label: 'Admin', icon: '🛡️' },
-        { to: '/student', label: 'Student', icon: '🎓' },
         { to: '/courses', label: 'Courses', icon: '📚' },
+    ];
+
+    const adminLinks = [
+        { to: '/admin', label: 'Admin', icon: '🛡️' },
+    ];
+
+    const studentLinks = [
+        { to: '/student', label: 'Student', icon: '🎓' },
+    ];
+
+    const currentLinks = [
+        ...commonLinks,
+        ...(user?.role === 'ADMIN' ? adminLinks : []),
+        ...(user?.role === 'STUDENT' ? studentLinks : []),
     ];
 
     return (
@@ -33,7 +45,7 @@ const Navbar = () => {
                 </button>
 
                 <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
-                    {links.map(({ to, label, icon }) => (
+                    {currentLinks.map(({ to, label, icon }) => (
                         <NavLink
                             key={to}
                             to={to}
@@ -45,13 +57,18 @@ const Navbar = () => {
                             {label}
                         </NavLink>
                     ))}
-                    <NavLink
-                        to="/submit-assignment"
-                        className={({ isActive }) => `nav-link btn-cta ${isActive ? 'active' : ''}`}
-                        onClick={() => setMenuOpen(false)}
-                    >
-                        ✏️ Submit
-                    </NavLink>
+                    
+                    {user ? (
+                        <>
+                            <span className="user-info">👤 {user.name}</span>
+                            <button className="nav-link btn-cta logout-btn" onClick={onLogout}>Logout</button>
+                        </>
+                    ) : (
+                        <>
+                            <NavLink to="/login" className="nav-link" onClick={() => setMenuOpen(false)}>Login</NavLink>
+                            <NavLink to="/register" className="nav-link btn-cta" onClick={() => setMenuOpen(false)}>Register</NavLink>
+                        </>
+                    )}
                 </div>
             </div>
         </nav>

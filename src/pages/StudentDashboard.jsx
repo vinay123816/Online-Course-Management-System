@@ -127,7 +127,14 @@ const StudentDashboard = ({ courses, enrolledCourses, enrollCourse, unenrollCour
                                             <p className="s-course-instructor">👤 {course.instructor}</p>
                                             <button
                                                 className="btn btn-primary s-enroll-btn"
-                                                onClick={() => enrollCourse(course)}
+                                                onClick={async () => {
+                                                    try {
+                                                        await enrollCourse(course);
+                                                    } catch (err) {
+                                                        console.error('Enrollment failed:', err);
+                                                        alert('Unable to enroll.');
+                                                    }
+                                                }}
                                             >
                                                 ➕ Enroll Now
                                             </button>
@@ -169,7 +176,14 @@ const StudentDashboard = ({ courses, enrolledCourses, enrollCourse, unenrollCour
                                                 </Link>
                                                 <button
                                                     className="btn btn-danger btn-sm"
-                                                    onClick={() => unenrollCourse(course.id)}
+                                                    onClick={async () => {
+                                                        try {
+                                                            await unenrollCourse(course.id);
+                                                        } catch (err) {
+                                                            console.error('Unenroll failed:', err);
+                                                            alert('Unable to unenroll right now.');
+                                                        }
+                                                    }}
                                                 >
                                                     ❌ Unenroll
                                                 </button>

@@ -26,10 +26,15 @@ const EnrollCourse = ({ courses, enrollCourse, enrolledCourses }) => {
 
     const isEnrolled = (id) => enrolledCourses.some((c) => c.id === id);
 
-    const handleEnroll = (course) => {
-        enrollCourse(course);
-        setJustEnrolled(course.id);
-        setTimeout(() => setJustEnrolled(null), 2500);
+    const handleEnroll = async (course) => {
+        try {
+            await enrollCourse(course);
+            setJustEnrolled(course.id);
+            setTimeout(() => setJustEnrolled(null), 2500);
+        } catch (err) {
+            console.error('Enrollment failed:', err);
+            alert('Enrollment failed. Please refresh or try again.');
+        }
     };
 
     const available = courses.filter(

@@ -40,16 +40,21 @@ const CreateCourse = ({ addCourse }) => {
         if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const errs = validate();
         if (Object.keys(errs).length > 0) { setErrors(errs); return; }
         setLoading(true);
-        setTimeout(() => {
-            addCourse(form);
+
+        try {
+            await addCourse(form);
             setSuccess(true);
+        } catch (err) {
+            console.error('Create course failed:', err);
+            setErrors((prev) => ({ ...prev, form: 'Unable to save course on backend. Please try again.' }));
+        } finally {
             setLoading(false);
-        }, 800);
+        }
     };
 
     const handleReset = () => {
