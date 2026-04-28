@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: '/api', // Proxies to http://localhost:8080 via vite.config.js
+  baseURL: 'https://coursemanagementbackend-production.up.railway.app/api', // Railway backend
   headers: {
     'Content-Type': 'application/json',
   },

@@ -1,0 +1,17 @@
+[33mcommit c282e3217fb7a6af69b55f7a177b6ca9ebc26fc0[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: EduManagePro <user@edumanagepro.com>
+Date:   Wed Apr 8 10:32:53 2026 +0530
+
+    first commit
+
+[33mcommit 55c80d70956800969c4a582e8323b55711958101[m
+Author: EduManagePro <user@edumanagepro.com>
+Date:   Wed Feb 25 12:46:27 2026 +0530
+
+    fix: add vercel.json for SPA routing (React Router 404 fix)
+
+[33mcommit a106a201fad5446e5ae59086297e4aed38f54562[m
+Author: EduManagePro <user@edumanagepro.com>
+Date:   Wed Feb 25 12:32:36 2026 +0530
+
+    Initial commit: Online Course Management System
